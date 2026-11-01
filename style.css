@@ -911,6 +911,12 @@ Text Domain: uid-theme
   /* TRUST BADGES ▸ slot for the ای‌نماد / ساماندهی marks that run on the live site */
   .f-badges{display:flex;align-items:center;gap:10px}
   .f-badges > *{border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+  .f-badges .enamad-seal{
+    display:flex;align-items:center;justify-content:center;padding:6px;
+    background:#fff;border-color:rgba(255,255,255,.9);transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .f-badges .enamad-seal:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .f-badges .enamad-seal img{display:block;width:62px;height:62px;object-fit:contain}
 
   .lang-pill{display:flex; gap:4px; background:var(--white); border:1px solid var(--neutral-200); border-radius:999px; padding:4px;}
   .lang-pill button{border:none; background:none; color:var(--neutral-600); font-family:inherit; font-size:12.5px; padding:6px 14px; border-radius:999px; cursor:pointer;}

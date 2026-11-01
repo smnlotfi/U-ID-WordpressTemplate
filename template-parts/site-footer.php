@@ -60,7 +60,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
         <a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>"><?php esc_html_e( 'قوانین و مقررات', 'uid-theme' ); ?></a>
       </div>
       <!-- TRUST BADGES ▸ نشان‌های ای‌نماد و ساماندهی سایت فعلی اینجا قرار بگیرند -->
-      <div class="f-badges"></div>
+      <div class="f-badges">
+        <a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=282311&amp;Code=MoWQsSRdtbI47N9YV2f7" class="enamad-seal">
+          <img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=282311&amp;Code=MoWQsSRdtbI47N9YV2f7" alt="<?php esc_attr_e( 'نشان اعتماد الکترونیکی', 'uid-theme' ); ?>" loading="lazy" width="80" height="80">
+        </a>
+      </div>
     </div>
   </div>
 </footer>
