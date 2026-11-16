@@ -26,6 +26,7 @@
    sn- تغییرنام یافتند تا با هدر/فوتر مشترک سایت (که همچنان استفاده می‌شوند) تداخل نکنند.
    ریست‌های عمومی html/body/*/img/a/h1-h4/p/ul عمداً از این فایل حذف شدند —
    چون هدر/فوتر مشترک سایت (style.css) از قبل معادل آن‌ها را سراسری تعریف کرده است. */
+.uid-sana-page button,.uid-sana-page input,.uid-sana-page select,.uid-sana-page textarea{font-family:inherit}
 .uid-sana-page :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:var(--r-s)}
 .lat{font-family:var(--lat);direction:ltr;unicode-bidi:isolate}
 .mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-variant-ligatures:none}
@@ -164,11 +165,8 @@ body.mopen .msheet{opacity:1;visibility:visible;transform:none}
 .msheet a.mrow svg{width:15px;height:15px;color:var(--n400)}
 
 /* ═══════════════════════════ BREADCRUMB ═════════════════════════════════ */
-.crumb{padding-block:14px;font-size:12.5px;color:var(--n400);display:flex;align-items:center;
-  gap:8px;flex-wrap:wrap}
-.crumb a:hover{color:var(--navy)}
-.crumb .sep{opacity:.45}
-.crumb b{color:var(--n600);font-weight:500}
+/* فاصله زیر هدر شناور (جای بردکرامب حذف‌شده) */
+.heroA-top{height:116px}
 
 /* ══════════════════════════ DARK SURFACE ════════════════════════════════ */
 .dark{
@@ -655,23 +653,6 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px
 .eng-daily b{font-family:var(--mono);color:#FFC178;font-weight:700}
 .eng-daily svg{width:15px;height:15px;color:#FFC178;flex:none}
 
-/* micro lead capture at the calculator's emotional peak — one field only */
-.micro{margin-block-start:16px;padding-block-start:16px;border-block-start:1px dashed rgba(255,255,255,.18)}
-.micro p{font-size:var(--fs-text);color:#B9C6E0;line-height:1.7;margin-block-end:11px}
-.micro-row{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-start}
-.micro-row .fld{flex:1;min-width:150px;margin:0}
-.micro-row input{width:100%;min-height:48px;padding:10px 15px;border-radius:var(--r);
-  border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:14.5px}
-.micro-row input::placeholder{color:#7D91B4}
-.micro-row input:focus{outline:none;border-color:var(--teal);background:rgba(255,255,255,.13)}
-.micro-row .fld.bad input{border-color:#FF8A93}
-.micro-row .fld .err{display:none;font-size:11px;color:#FF9AA2;margin-block-start:5px}
-.micro-row .fld.bad .err{display:block}
-.micro-row .sn-btn{flex:none;min-height:48px}
-.micro .form-ok{padding:14px 6px}
-.micro .form-ok svg{width:34px;height:34px}
-.micro.is-sent .micro-fields{display:none}
-
 /* ---- leak cards ---- */
 .leak-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .leak{border:1px solid var(--n200);border-radius:var(--r-l);overflow:hidden;background:#fff;
@@ -945,7 +926,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px
   display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:14px;margin-block-end:14px}
 .flow3 .fl-node:nth-child(2) .fl-num{background:var(--teal-d)}
 .flow3 .fl-node:nth-child(3) .fl-num{background:var(--orange-d)}
-.flow3 .fl-card h4{font-size:var(--fs-h4);margin-block-end:7px}
+.flow3 .fl-card .fl-title{font-size:var(--fs-h4);margin:0 0 7px}
 .flow3 .fl-card p{font-size:var(--fs-text);color:var(--n600);line-height:1.85}
 .flow3 .fl-arrow{position:absolute;inset-inline-end:-14px;inset-block-start:34px;z-index:2;
   width:28px;height:28px;border-radius:50%;background:var(--n50);border:1px solid var(--n200);
@@ -1051,3 +1032,32 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px
   .leak-grid{grid-template-columns:1fr}
 }
 
+/* ═══════════════ دکمه استیکی «ثبت‌نام و احراز هویت ثنا» ═══════════════
+   دسکتاپ: پایین‌راست، چسبیده به دکمه شناور «در ارتباط باشید» (.cfab در style.css).
+   --cfab-w را JS با ResizeObserver به‌روز می‌کند تا هنگام باز شدن برچسب .cfab
+   روی هم نیفتند. z-index زیر منوی موبایل (1090) و scrim تماس (1200). */
+.sn-sticky{
+  position:fixed;bottom:28px;right:calc(28px + var(--cfab-w,58px) + 12px);z-index:1080;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:58px;padding:0 24px;border-radius:var(--r-pill);
+  background:var(--navy);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;
+  box-shadow:0 10px 28px rgba(21,57,124,.34),0 2px 6px rgba(21,57,124,.18);
+  opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:opacity .25s,transform .25s cubic-bezier(.2,.7,.3,1),visibility .25s,background .2s;
+}
+.sn-sticky svg{width:18px;height:18px;flex:none;color:var(--orange)}
+.sn-sticky:hover{background:var(--navy-7);color:#fff}
+.sn-sticky.show{opacity:1;visibility:visible;transform:none}
+@media (max-width:760px){
+  .sn-sticky{
+    right:16px;left:16px;
+    bottom:calc(var(--mbar,68px) + env(safe-area-inset-bottom) + 40px); /* بالای دکمه برجسته وسط منوی پایین */
+    height:50px;padding:0 18px;background:var(--orange);
+    box-shadow:0 8px 24px rgba(248,148,40,.42),0 2px 6px rgba(21,57,124,.16);
+  }
+  .sn-sticky svg{color:#fff}
+  .sn-sticky:hover{background:var(--orange-d)}
+  .uid-sana-page{padding-block-end:66px}
+  body.sn-sticky-on .back-to-top{bottom:calc(var(--mbar,68px) + env(safe-area-inset-bottom) + 102px)}
+}
+@media (prefers-reduced-motion:reduce){.sn-sticky{transition-duration:.01ms}}

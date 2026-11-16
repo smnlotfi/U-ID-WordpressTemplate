@@ -138,10 +138,7 @@ function uid_render_section_snhero() {
 	?>
 	<section class="dark heroA">
 	  <div class="sn-wrap">
-	    <div style="padding-block-start:80px">
-	      <div class="crumb"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'خانه', 'uid-theme' ); ?></a><span class="sep">/</span>
-	        <a href="<?php echo esc_url( home_url( '/sana/' ) ); ?>"><?php esc_html_e( 'احراز هویت ثنا', 'uid-theme' ); ?></a><span class="sep">/</span><b><?php esc_html_e( 'ثبت‌نام غیرحضوری', 'uid-theme' ); ?></b></div>
-	    </div>
+	    <div class="heroA-top" aria-hidden="true"></div>
 	    <div class="heroA-grid">
 	      <div class="rv">
 	        <span class="sn-eyebrow on-dark"><i></i><?php echo esc_html( uid_section_val( 'snhero', 'eyebrow', __( 'احراز هویت سامانه ثنا · غیرحضوری با یوآیدی', 'uid-theme' ) ) ); ?></span>
@@ -179,19 +176,6 @@ function uid_render_section_snhero() {
 	        <div class="ready-progress"><i id="readyBar"></i></div>
 	        <div class="ready-note"><span id="readyMsg">۰ <?php esc_html_e( 'از', 'uid-theme' ); ?> <?php echo esc_html( uid_fa_digits( count( $ready ) ) ); ?> <?php esc_html_e( 'آماده', 'uid-theme' ); ?></span><span><?php esc_html_e( 'تیم ما هرمرحله را با شما چک می‌کند', 'uid-theme' ); ?></span></div>
 
-	        <form class="micro" id="microForm" novalidate>
-	          <div class="micro-fields">
-	            <p><?php esc_html_e( 'آماده‌اید؟ شماره‌تان را بگذارید، همکار ما همین امروز تماس می‌گیرد و مرحله‌به‌مرحله همراهی می‌کند.', 'uid-theme' ); ?></p>
-	            <div class="micro-row">
-	              <div class="fld"><input id="q_tel" name="phone" type="tel" inputmode="numeric"
-	                   placeholder="۰۹xxxxxxxxx" data-req data-tel aria-label="<?php esc_attr_e( 'شماره تماس', 'uid-theme' ); ?>">
-	                <span class="err"><?php esc_html_e( 'شماره موبایل معتبر وارد کنید.', 'uid-theme' ); ?></span></div>
-	              <button class="sn-btn btn-cta" type="button" data-submit><?php esc_html_e( 'شروع ثبت‌نام', 'uid-theme' ); ?></button>
-	            </div>
-	          </div>
-	          <div class="form-ok"><?php echo uid_sn_check_icon(); ?><b><?php esc_html_e( 'درخواست شما ثبت شد', 'uid-theme' ); ?></b>
-	            <span><?php esc_html_e( 'همکار ما به‌زودی تماس می‌گیرد. برای پیگیری فوری: ', 'uid-theme' ); ?><span class="mono"><?php echo esc_html( uid_phone_display() ); ?></span></span></div>
-	        </form>
 	      </div>
 	    </div>
 	  </div>
@@ -271,6 +255,7 @@ function uid_default_sn_flow() {
 }
 function uid_render_section_snflow() {
 	$tag   = uid_section_tag( 'snflow', 'h2' );
+	$step_tag = uid_sanitize_section_tag( uid_section_val( 'snflow', 'step_tag', 'h3' ), 'h3' );
 	$steps = uid_section_val( 'snflow', 'steps', uid_default_sn_flow() );
 	if ( ! is_array( $steps ) ) $steps = array();
 	?>
@@ -285,7 +270,7 @@ function uid_render_section_snflow() {
 	      <?php foreach ( $steps as $i => $s ) : ?>
 	      <div class="fl-node">
 	        <div class="fl-card"><div class="fl-num"><?php echo esc_html( uid_fa_digits( $i + 1 ) ); ?></div>
-	          <h4><?php echo esc_html( $s['title'] ?? '' ); ?></h4>
+	          <?php echo '<' . $step_tag . ' class="fl-title">'; ?><?php echo esc_html( $s['title'] ?? '' ); ?><?php echo '</' . $step_tag . '>'; ?>
 	          <p><?php echo esc_html( $s['text'] ?? '' ); ?></p></div>
 	        <?php if ( $i < count( $steps ) - 1 ) : ?>
 	        <div class="fl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l6 6-6 6M4 12h16" transform="scale(-1,1) translate(-24,0)"/></svg></div>
@@ -751,6 +736,7 @@ function uid_register_sn_settings() {
 	add_settings_field( 'eyebrow', __( 'برچسب کوچک', 'uid-theme' ), 'uid_field_text', 'uid_section_snflow', 'uid_section_snflow_main', array( 'group' => 'uid_section_snflow', 'key' => 'eyebrow', 'default' => 'سامانه ثنا چیست' ) );
 	add_settings_field( 'heading', __( 'عنوان', 'uid-theme' ), 'uid_field_text', 'uid_section_snflow', 'uid_section_snflow_main', array( 'group' => 'uid_section_snflow', 'key' => 'heading', 'default' => 'سامانه ثنا چه کاربردی دارد؟' ) );
 	add_settings_field( 'text', __( 'توضیح', 'uid-theme' ), 'uid_field_textarea', 'uid_section_snflow', 'uid_section_snflow_main', array( 'group' => 'uid_section_snflow', 'key' => 'text', 'default' => 'سامانه احراز هویت ثنا، پنجره ورودی قوه قضاییه است. برای استفاده از هر خدمت الکترونیکی و غیرحضوری قوه قضاییه، ابتدا باید ثبت‌نام و احراز هویت ثنا را انجام دهید و رمز شخصی (کد ثنا) دریافت کنید.' ) );
+	add_settings_field( 'step_tag', __( 'تگ عنوان گام‌ها', 'uid-theme' ), 'uid_field_select', 'uid_section_snflow', 'uid_section_snflow_main', array( 'group' => 'uid_section_snflow', 'key' => 'step_tag', 'default' => 'h3', 'options' => uid_heading_tag_options() ) );
 	add_settings_field( 'steps', __( 'گام‌ها', 'uid-theme' ), 'uid_field_repeater', 'uid_section_snflow', 'uid_section_snflow_main', array(
 		'group' => 'uid_section_snflow', 'key' => 'steps', 'default' => uid_default_sn_flow(), 'add_label' => __( 'افزودن گام', 'uid-theme' ),
 		'fields' => array( array( 'key' => 'title', 'type' => 'text', 'label' => __( 'عنوان گام', 'uid-theme' ), 'required' => true ), array( 'key' => 'text', 'type' => 'textarea', 'label' => __( 'توضیح', 'uid-theme' ) ) ),
@@ -901,6 +887,7 @@ function uid_sanitize_section_snadv( $input ) {
 function uid_sanitize_section_snflow( $input ) {
 	return array(
 		'title_tag' => uid_sanitize_section_tag( $input['title_tag'] ?? '', 'h2' ),
+		'step_tag'  => uid_sanitize_section_tag( $input['step_tag'] ?? '', 'h3' ),
 		'eyebrow'   => sanitize_text_field( $input['eyebrow'] ?? '' ),
 		'heading'   => sanitize_text_field( $input['heading'] ?? '' ),
 		'text'      => sanitize_textarea_field( $input['text'] ?? '' ),
@@ -1004,6 +991,17 @@ function uid_sanitize_section_snlead( $input ) {
 		'success_title' => sanitize_text_field( $input['success_title'] ?? '' ),
 		'success_text'  => sanitize_text_field( $input['success_text'] ?? '' ),
 	);
+}
+
+/**
+ * دکمه استیکی «ثبت‌نام و احراز هویت ثنا» — همان لینک/متن دکمه اصلی هیرو.
+ * دسکتاپ: پایین‌راست، کنار دکمه شناور «در ارتباط باشید» (فوتر مشترک).
+ * موبایل: نوار تمام‌عرض بالای منوی پایین. بعد از رد شدن از دکمه‌های هیرو ظاهر می‌شود.
+ */
+function uid_render_sn_sticky_cta() {
+	?>
+	<a class="sn-sticky" id="snSticky" href="<?php echo esc_url( uid_section_val( 'snhero', 'btn1_url', '#' ) ); ?>"><?php echo uid_sn_submit_icon(); ?> <span><?php echo esc_html( uid_section_val( 'snhero', 'btn1_text', __( 'ثبت‌نام و احراز هویت ثنا', 'uid-theme' ) ) ); ?></span></a>
+	<?php
 }
 
 /**

@@ -71,6 +71,11 @@ Text Domain: uid-theme
      device width, pushing every position:fixed element (header, bottom nav) off
      to the side instead of clipping the offending element */
   html{scroll-behavior:smooth;overflow-x:hidden;}
+  /* مرورگرها فونت صفحه را به دکمه/فیلد فرم نمی‌دهند (پیش‌فرض Arial یا فونت سیستم) */
+  button,input,select,textarea,optgroup{font-family:inherit}
+  /* سوالات متداول همه صفحات (صفحه اصلی .faq-question / صفحات اختصاصی .faq-q) همیشه با فونت اصلی سایت؛
+     !important عمدی است تا CSS افزونه‌ها/ویجت‌های تزریقی هم نتوانند آن را عوض کنند */
+  .faq-q,.faq-a,.faq-question,.faq-answer{font-family:'Vazirmatn','IBM Plex Sans',sans-serif !important}
   body{
     font-family:'Vazirmatn','IBM Plex Sans',sans-serif;
     color:var(--neutral-950);

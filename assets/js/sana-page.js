@@ -138,4 +138,30 @@
   }
   boxes.forEach(function (b) { b.addEventListener('change', updateReady); });
   if (boxes.length) updateReady();
+  /* ---- دکمه استیکی «ثبت‌نام و احراز هویت ثنا» ----
+     وقتی دکمه‌های هیرو از دید خارج شدند ظاهر می‌شود. در دسکتاپ عرض فعلی
+     دکمه شناور «در ارتباط باشید» (که با هاور باز می‌شود) را در --cfab-w می‌گذارد
+     تا دکمه استیکی همیشه کنار آن بماند و روی هم نیفتند. */
+  var sticky = d.getElementById('snSticky');
+  if (sticky) {
+    var heroBtns = d.querySelector('.uid-sana-page .heroA .btn-row');
+    var setShow = function (on) {
+      sticky.classList.toggle('show', on);
+      d.body.classList.toggle('sn-sticky-on', on);
+    };
+    if (heroBtns && 'IntersectionObserver' in w) {
+      new IntersectionObserver(function (es) {
+        var e = es[0];
+        setShow(!e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(heroBtns);
+    } else {
+      setShow(true);
+    }
+    var cfab = d.getElementById('cfabBtn');
+    if (cfab && 'ResizeObserver' in w) {
+      new ResizeObserver(function () {
+        if (cfab.offsetWidth) d.documentElement.style.setProperty('--cfab-w', cfab.offsetWidth + 'px');
+      }).observe(cfab);
+    }
+  }
 })();

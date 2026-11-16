@@ -15,6 +15,7 @@ get_header();
 <div class="uid-sana-page">
 <?php uid_render_sn_sections(); ?>
 <?php uid_render_sn_quick_modal(); ?>
+<?php uid_render_sn_sticky_cta(); ?>
 </div>
 <?php
 get_footer();
