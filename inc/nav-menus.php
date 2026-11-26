@@ -20,6 +20,42 @@ function uid_default_nav_links() {
 }
 
 /**
+ * آدرس داخلی (با / شروع می‌شود) را به آدرس کامل سایت تبدیل می‌کند
+ */
+function uid_nav_resolve_url( $url ) {
+	$url = (string) $url;
+	if ( '' === $url ) return '#';
+	return ( '/' === $url[0] ) ? home_url( $url ) : $url;
+}
+
+/**
+ * لینک‌های منوی موبایل (گروه «یوآیدی»). اگر ادمین در «لینک‌های منوی موبایل»
+ * چیزی ثبت کرده باشد همان، وگرنه لینک‌های ساده هدر استفاده می‌شود. لینک‌های
+ * تکراری (همان آدرس یا همان متن) حذف می‌شوند تا مثلاً «درباره ما» دوبار نیاید.
+ */
+function uid_get_mobile_links() {
+	$links = uid_get_option( 'uid_header_options', 'mobile_links', array() );
+	if ( ! is_array( $links ) || ! $links ) {
+		$links = uid_get_option( 'uid_header_options', 'nav_links', uid_default_nav_links() );
+	}
+	if ( ! is_array( $links ) ) $links = array();
+
+	$out = array();
+	$seen = array();
+	foreach ( $links as $link ) {
+		$text = trim( (string) ( $link['text'] ?? '' ) );
+		$url  = uid_nav_resolve_url( $link['url'] ?? '' );
+		$key  = untrailingslashit( $url ) . '|' . $text;
+		$key_url = untrailingslashit( $url );
+		if ( '' === $text || isset( $seen[ $key_url ] ) || isset( $seen[ $text ] ) ) continue;
+		$seen[ $key_url ] = true;
+		$seen[ $text ]    = true;
+		$out[] = array( 'text' => $text, 'url' => $url );
+	}
+	return $out;
+}
+
+/**
  * دیفالت آیتم‌های داخل ستون‌های مگامنو. ستون ۱ («راهکارهای یکپارچه») به‌صورت
  * کارت‌های بزرگ‌تر با توضیح نمایش داده می‌شود؛ ستون‌های ۲ تا ۴ ردیف‌های فشرده‌اند.
  */
@@ -115,7 +151,9 @@ function uid_render_nav_links() {
 		<?php echo esc_html( $mega_label ); ?>
 		<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
 	</button>
-	<a class="navlink" href="<?php echo esc_url( home_url( '/api/' ) ); ?>"><span class="pip"></span><?php esc_html_e( 'وب‌سرویس‌ها', 'uid-theme' ); ?></a>
+	<?php if ( uid_get_option( 'uid_header_options', 'services_show', true ) ) : ?>
+	<a class="navlink" href="<?php echo esc_url( uid_nav_resolve_url( uid_get_option( 'uid_header_options', 'services_url', '/api/' ) ) ); ?>"><span class="pip"></span><?php echo esc_html( uid_get_option( 'uid_header_options', 'services_label', __( 'وب‌سرویس‌ها', 'uid-theme' ) ) ); ?></a>
+	<?php endif; ?>
 	<?php
 	$nav_links = uid_get_option( 'uid_header_options', 'nav_links', uid_default_nav_links() );
 	if ( ! is_array( $nav_links ) ) $nav_links = array();
@@ -165,17 +203,19 @@ function uid_render_mega_panel() {
 							<a class="mega-link" href="<?php echo $url; ?>"><span class="ic"><?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $link['title'] ?? '' ); ?></a>
 						<?php endif;
 					endforeach;
-					if ( '4' === $c ) : ?>
-						<a class="mega-all" href="<?php echo esc_url( home_url( '/features/' ) ); ?>"><?php esc_html_e( 'همه فناوری‌ها', 'uid-theme' ); ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+					if ( '4' === $c && uid_get_option( 'uid_header_options', 'mega_tech_all_show', true ) ) : ?>
+						<a class="mega-all" href="<?php echo esc_url( uid_nav_resolve_url( uid_get_option( 'uid_header_options', 'mega_tech_all_url', '/features/' ) ) ); ?>"><?php echo esc_html( uid_get_option( 'uid_header_options', 'mega_tech_all_label', __( 'همه فناوری‌ها', 'uid-theme' ) ) ); ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>
 		</div>
 		<div class="mega-foot">
-			<a class="mega-arch" href="<?php echo esc_url( home_url( '/api/' ) ); ?>">
+			<?php if ( uid_get_option( 'uid_header_options', 'mega_all_show', true ) ) : ?>
+			<a class="mega-arch" href="<?php echo esc_url( uid_nav_resolve_url( uid_get_option( 'uid_header_options', 'mega_all_url', '/api/' ) ) ); ?>">
 				<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-				<span><b><?php esc_html_e( 'همه وب‌سرویس‌ها در یک صفحه', 'uid-theme' ); ?></b><span><?php esc_html_e( 'مقایسه، تعرفه و مستندات هر سرویس', 'uid-theme' ); ?></span></span>
+				<span><b><?php echo esc_html( uid_get_option( 'uid_header_options', 'mega_all_title', __( 'همه وب‌سرویس‌ها در یک صفحه', 'uid-theme' ) ) ); ?></b><span><?php echo esc_html( uid_get_option( 'uid_header_options', 'mega_all_subtitle', __( 'مقایسه، تعرفه و مستندات هر سرویس', 'uid-theme' ) ) ); ?></span></span>
 			</a>
+			<?php endif; ?>
 			<a class="tlink" href="<?php echo esc_attr( uid_phone_href( uid_phone_raw() ) ); ?>"><?php esc_html_e( 'در حین ثبت‌نام به مشکل خوردید؟ تماس بگیرید', 'uid-theme' ); ?> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
 		</div>
 	</div>
@@ -191,36 +231,34 @@ function uid_render_mobile_sheet() {
 	$cols   = $data['cols'];
 	$titles = $data['titles'];
 	$arrow  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+	$opt    = function ( $key, $default = '' ) {
+		return uid_get_option( 'uid_header_options', $key, $default );
+	};
 	?>
-	<h5><?php esc_html_e( 'دسترسی سریع', 'uid-theme' ); ?></h5>
+	<h5><?php echo esc_html( $opt( 'mobile_quick_title', __( 'دسترسی سریع', 'uid-theme' ) ) ); ?></h5>
 	<a class="mrow" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'خانه', 'uid-theme' ); ?> <?php echo $arrow; ?></a>
-	<a class="mrow hot" href="<?php echo esc_url( home_url( '/api/' ) ); ?>"><?php esc_html_e( 'همه وب‌سرویس‌ها', 'uid-theme' ); ?> <span class="tag"><?php esc_html_e( 'آرشیو', 'uid-theme' ); ?></span></a>
-	<?php if ( ! empty( $cols['1'] ) ) : $first = $cols['1'][0]; ?>
-		<a class="mrow hot" href="<?php echo esc_url( $first['url'] ?? '/uid-plus/' ); ?>"><?php echo esc_html( $first['title'] ?? '' ); ?> <?php echo $arrow; ?></a>
+	<?php if ( $opt( 'mobile_all_show', true ) ) : $tag = trim( (string) $opt( 'mobile_all_tag', __( 'آرشیو', 'uid-theme' ) ) ); ?>
+		<a class="mrow hot" href="<?php echo esc_url( uid_nav_resolve_url( $opt( 'services_url', '/api/' ) ) ); ?>"><?php echo esc_html( $opt( 'mobile_all_label', __( 'همه وب‌سرویس‌ها', 'uid-theme' ) ) ); ?><?php if ( '' !== $tag ) : ?> <span class="tag"><?php echo esc_html( $tag ); ?></span><?php endif; ?></a>
 	<?php endif;
 
-	foreach ( array( '2', '3', '4' ) as $c ) :
+	// ستون ۱ («راهکارهای یکپارچه») با عنوان و «همه» آیتم‌هایش — مثل دسکتاپ
+	// ستون‌های ۲ تا ۴ هم همان منبع مگامنو را دارند. «همه فناوری‌ها» در موبایل نمایش داده نمی‌شود.
+	foreach ( array( '1', '2', '3', '4' ) as $c ) :
 		if ( empty( $cols[ $c ] ) ) continue;
 		?>
 		<h5><?php echo esc_html( $titles[ $c ] ); ?></h5>
 		<?php foreach ( $cols[ $c ] as $link ) : ?>
-			<a class="mrow" href="<?php echo esc_url( $link['url'] ?? '#' ); ?>"><?php echo esc_html( $link['title'] ?? '' ); ?> <?php echo $arrow; ?></a>
+			<a class="mrow<?php echo '1' === $c ? ' hot' : ''; ?>" href="<?php echo esc_url( uid_nav_resolve_url( $link['url'] ?? '' ) ); ?>"><?php echo esc_html( $link['title'] ?? '' ); ?> <?php echo $arrow; ?></a>
 		<?php endforeach;
-		if ( '4' === $c ) : ?>
-			<a class="mrow" href="<?php echo esc_url( home_url( '/features/' ) ); ?>"><?php esc_html_e( 'همه فناوری‌ها', 'uid-theme' ); ?> <?php echo $arrow; ?></a>
-		<?php endif;
 	endforeach;
-	?>
-	<h5><?php esc_html_e( 'یوآیدی', 'uid-theme' ); ?></h5>
-	<a class="mrow" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>"><?php esc_html_e( 'درباره ما', 'uid-theme' ); ?> <?php echo $arrow; ?></a>
-	<?php
-	$nav_links = uid_get_option( 'uid_header_options', 'nav_links', uid_default_nav_links() );
-	if ( ! is_array( $nav_links ) ) $nav_links = array();
-	foreach ( $nav_links as $link ) {
-		$url = $link['url'] ?? '#';
-		$url = ( '' !== $url && '/' === $url[0] ) ? home_url( $url ) : $url;
-		echo '<a class="mrow" href="' . esc_url( $url ) . '">' . esc_html( $link['text'] ?? '' ) . ' ' . $arrow . '</a>';
-	}
+
+	$mobile_links = uid_get_mobile_links();
+	if ( $mobile_links ) : ?>
+		<h5><?php echo esc_html( $opt( 'mobile_about_title', __( 'یوآیدی', 'uid-theme' ) ) ); ?></h5>
+		<?php foreach ( $mobile_links as $link ) : ?>
+			<a class="mrow" href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['text'] ); ?> <?php echo $arrow; ?></a>
+		<?php endforeach;
+	endif;
 	?>
 	<div class="mfoot">
 		<button type="button" class="btn btn-cta btn-block" data-open-lead-modal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg> <?php esc_html_e( 'مشاوره رایگان و دریافت کلید آزمایشی', 'uid-theme' ); ?></button>

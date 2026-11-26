@@ -82,6 +82,12 @@ function uid_register_settings() {
 		),
 	) );
 
+	/* ---------------- ردیف «وب‌سرویس‌ها» در نوار منو ---------------- */
+	add_settings_section( 'uid_header_services', __( 'لینک «وب‌سرویس‌ها» در نوار منو', 'uid-theme' ), '__return_false', 'uid_header_options' );
+	add_settings_field( 'services_show', __( 'نمایش', 'uid-theme' ), 'uid_field_checkbox', 'uid_header_options', 'uid_header_services', array( 'group' => 'uid_header_options', 'key' => 'services_show', 'default' => 1, 'label' => __( 'لینک «وب‌سرویس‌ها» (با نقطه رنگی) در نوار منوی دسکتاپ نمایش داده شود', 'uid-theme' ) ) );
+	add_settings_field( 'services_label', __( 'متن لینک', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_services', array( 'group' => 'uid_header_options', 'key' => 'services_label', 'default' => __( 'وب‌سرویس‌ها', 'uid-theme' ) ) );
+	add_settings_field( 'services_url', __( 'آدرس لینک', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_services', array( 'group' => 'uid_header_options', 'key' => 'services_url', 'default' => '/api/', 'desc' => __( 'برای لینک داخلی فقط مسیر را با / بنویسید (مثل ‎/api/‏). این آدرس در منوی موبایل و نوار پایین موبایل هم استفاده می‌شود.', 'uid-theme' ) ) );
+
 	/* ---------------- مگامنو (دکمه «خدمات») ---------------- */
 	add_settings_section( 'uid_header_mega', __( 'مگامنو (دکمه «خدمات» در هدر)', 'uid-theme' ), '__return_false', 'uid_header_options' );
 	add_settings_field( 'mega_label', __( 'متن دکمه مگامنو', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_label', 'default' => __( 'خدمات', 'uid-theme' ) ) );
@@ -89,6 +95,13 @@ function uid_register_settings() {
 	add_settings_field( 'mega_col2_title', __( 'عنوان ستون دوم', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_col2_title', 'default' => __( 'احراز هویت و هویت فردی', 'uid-theme' ) ) );
 	add_settings_field( 'mega_col3_title', __( 'عنوان ستون سوم', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_col3_title', 'default' => __( 'استعلام و تطبیق مالی', 'uid-theme' ) ) );
 	add_settings_field( 'mega_col4_title', __( 'عنوان ستون چهارم', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_col4_title', 'default' => __( 'فناوری‌ها و منابع', 'uid-theme' ) ) );
+	add_settings_field( 'mega_tech_all_show', __( 'لینک «همه فناوری‌ها» (زیر ستون چهارم)', 'uid-theme' ), 'uid_field_checkbox', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_tech_all_show', 'default' => 1, 'label' => __( 'نمایش داده شود (برای حذف، تیک را بردارید). در منوی موبایل این لینک نمایش داده نمی‌شود.', 'uid-theme' ) ) );
+	add_settings_field( 'mega_tech_all_label', __( 'متن «همه فناوری‌ها»', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_tech_all_label', 'default' => __( 'همه فناوری‌ها', 'uid-theme' ) ) );
+	add_settings_field( 'mega_tech_all_url', __( 'آدرس «همه فناوری‌ها»', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_tech_all_url', 'default' => '/features/' ) );
+	add_settings_field( 'mega_all_show', __( 'کارت «همه وب‌سرویس‌ها در یک صفحه» (پایین مگامنو)', 'uid-theme' ), 'uid_field_checkbox', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_all_show', 'default' => 1, 'label' => __( 'نمایش داده شود', 'uid-theme' ) ) );
+	add_settings_field( 'mega_all_title', __( 'عنوان کارت', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_all_title', 'default' => __( 'همه وب‌سرویس‌ها در یک صفحه', 'uid-theme' ) ) );
+	add_settings_field( 'mega_all_subtitle', __( 'زیرنویس کارت', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_all_subtitle', 'default' => __( 'مقایسه، تعرفه و مستندات هر سرویس', 'uid-theme' ) ) );
+	add_settings_field( 'mega_all_url', __( 'آدرس کارت', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mega', array( 'group' => 'uid_header_options', 'key' => 'mega_all_url', 'default' => '/api/' ) );
 	add_settings_field( 'mega_items', __( 'لینک‌های داخل ستون‌ها', 'uid-theme' ), 'uid_field_repeater', 'uid_header_options', 'uid_header_mega', array(
 		'group' => 'uid_header_options', 'key' => 'mega_items', 'default' => uid_default_mega_items(), 'add_label' => __( 'افزودن لینک مگامنو', 'uid-theme' ),
 		'desc'  => __( 'هر لینک می‌تواند تصویر اختصاصی از کتابخانه رسانه داشته باشد؛ در نبود تصویر، آیکون انتخابی نمایش داده می‌شود. آیتم‌های «ستون ۱» به‌صورت کارت بزرگ با زیرنویس نمایش داده می‌شوند؛ ستون‌های ۲ تا ۴ ردیف فشرده‌اند.', 'uid-theme' ),
@@ -99,6 +112,24 @@ function uid_register_settings() {
 			array( 'key' => 'image_alt', 'type' => 'text', 'label' => __( 'متن جایگزین تصویر (Alt)', 'uid-theme' ) ),
 			array( 'key' => 'title', 'type' => 'text', 'label' => __( 'عنوان', 'uid-theme' ), 'required' => true ),
 			array( 'key' => 'subtitle', 'type' => 'text', 'label' => __( 'زیرنویس (فقط برای ستون ۱ نمایش داده می‌شود)', 'uid-theme' ) ),
+			array( 'key' => 'url', 'type' => 'text', 'label' => __( 'لینک', 'uid-theme' ) ),
+		),
+	) );
+
+	/* ---------------- منوی موبایل ---------------- */
+	add_settings_section( 'uid_header_mobile', __( 'منوی موبایل', 'uid-theme' ), function () {
+		echo '<p class="description">' . esc_html__( 'ستون‌ها و لینک‌های منوی موبایل از همان «مگامنو» می‌آیند (ستون ۱ با عنوان و همه‌ی کارت‌هایش). اینجا فقط عنوان گروه‌ها، ردیف «همه وب‌سرویس‌ها» و گروه آخر (یوآیدی) را تنظیم می‌کنید.', 'uid-theme' ) . '</p>';
+	}, 'uid_header_options' );
+	add_settings_field( 'mobile_quick_title', __( 'عنوان گروه اول', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mobile', array( 'group' => 'uid_header_options', 'key' => 'mobile_quick_title', 'default' => __( 'دسترسی سریع', 'uid-theme' ) ) );
+	add_settings_field( 'mobile_all_show', __( 'ردیف «همه وب‌سرویس‌ها»', 'uid-theme' ), 'uid_field_checkbox', 'uid_header_options', 'uid_header_mobile', array( 'group' => 'uid_header_options', 'key' => 'mobile_all_show', 'default' => 1, 'label' => __( 'در گروه اول نمایش داده شود (آدرس آن همان «آدرس لینک وب‌سرویس‌ها» است)', 'uid-theme' ) ) );
+	add_settings_field( 'mobile_all_label', __( 'متن ردیف', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mobile', array( 'group' => 'uid_header_options', 'key' => 'mobile_all_label', 'default' => __( 'همه وب‌سرویس‌ها', 'uid-theme' ) ) );
+	add_settings_field( 'mobile_all_tag', __( 'برچسب کنار ردیف', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mobile', array( 'group' => 'uid_header_options', 'key' => 'mobile_all_tag', 'default' => __( 'آرشیو', 'uid-theme' ), 'desc' => __( 'برای حذف برچسب، یک فاصله (space) وارد کنید.', 'uid-theme' ) ) );
+	add_settings_field( 'mobile_about_title', __( 'عنوان گروه آخر', 'uid-theme' ), 'uid_field_text', 'uid_header_options', 'uid_header_mobile', array( 'group' => 'uid_header_options', 'key' => 'mobile_about_title', 'default' => __( 'یوآیدی', 'uid-theme' ) ) );
+	add_settings_field( 'mobile_links', __( 'لینک‌های گروه آخر', 'uid-theme' ), 'uid_field_repeater', 'uid_header_options', 'uid_header_mobile', array(
+		'group' => 'uid_header_options', 'key' => 'mobile_links', 'default' => array(), 'add_label' => __( 'افزودن لینک', 'uid-theme' ),
+		'desc'  => __( 'اگر این فهرست خالی باشد، از «لینک‌های ساده منو» استفاده می‌شود (لینک‌های تکراری خودکار حذف می‌شوند). برای تعیین دستی منوی موبایل (مثلاً شامل «درباره ما» فقط یک‌بار) اینجا لینک‌ها را بنویسید.', 'uid-theme' ),
+		'fields' => array(
+			array( 'key' => 'text', 'type' => 'text', 'label' => __( 'متن', 'uid-theme' ), 'required' => true ),
 			array( 'key' => 'url', 'type' => 'text', 'label' => __( 'لینک', 'uid-theme' ) ),
 		),
 	) );
@@ -786,6 +817,26 @@ function uid_sanitize_header_options( $input ) {
 		'show_phone'      => ! empty( $input['show_phone'] ),
 		'global_enabled'  => ! empty( $input['global_enabled'] ),
 		'nav_links'       => uid_sanitize_repeater_rows( $input['nav_links'] ?? '[]', array(
+			array( 'key' => 'text', 'type' => 'text', 'required' => true ),
+			array( 'key' => 'url', 'type' => 'text' ),
+		) ),
+		'services_show'      => ! empty( $input['services_show'] ),
+		'services_label'     => sanitize_text_field( $input['services_label'] ?? '' ),
+		'services_url'       => sanitize_text_field( $input['services_url'] ?? '' ),
+		'mega_tech_all_show' => ! empty( $input['mega_tech_all_show'] ),
+		'mega_tech_all_label' => sanitize_text_field( $input['mega_tech_all_label'] ?? '' ),
+		'mega_tech_all_url'  => sanitize_text_field( $input['mega_tech_all_url'] ?? '' ),
+		'mega_all_show'      => ! empty( $input['mega_all_show'] ),
+		'mega_all_title'     => sanitize_text_field( $input['mega_all_title'] ?? '' ),
+		'mega_all_subtitle'  => sanitize_text_field( $input['mega_all_subtitle'] ?? '' ),
+		'mega_all_url'       => sanitize_text_field( $input['mega_all_url'] ?? '' ),
+		'mobile_quick_title' => sanitize_text_field( $input['mobile_quick_title'] ?? '' ),
+		'mobile_all_show'    => ! empty( $input['mobile_all_show'] ),
+		'mobile_all_label'   => sanitize_text_field( $input['mobile_all_label'] ?? '' ),
+		// فاصله‌ی تنها = «بدون برچسب» (مقدار خالی یعنی پیش‌فرض)
+		'mobile_all_tag'     => ( isset( $input['mobile_all_tag'] ) && '' === trim( (string) $input['mobile_all_tag'] ) && '' !== (string) $input['mobile_all_tag'] ) ? ' ' : sanitize_text_field( $input['mobile_all_tag'] ?? '' ),
+		'mobile_about_title' => sanitize_text_field( $input['mobile_about_title'] ?? '' ),
+		'mobile_links'       => uid_sanitize_repeater_rows( $input['mobile_links'] ?? '[]', array(
 			array( 'key' => 'text', 'type' => 'text', 'required' => true ),
 			array( 'key' => 'url', 'type' => 'text' ),
 		) ),
